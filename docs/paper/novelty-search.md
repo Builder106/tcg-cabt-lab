@@ -66,6 +66,21 @@ I repeated the search with broader phrasing: arXiv abstract queries combining op
 
 The paper's novelty sentence is limited to what was searched: arXiv and the public 2026 competition write-ups. The search is still not exhaustive, and it did not cover proceedings that are missing from arXiv.
 
+## Live refresh (28 November 2026)
+
+The refresh used title and abstract searches over arXiv and IEEE Xplore, then checked candidate claims against the primary arXiv records. Queries combined opponent diversity, fixed opponents, self-play, curricula, imitation learning, reinforcement learning and card games. It also checked the current Kaggle Pokémon TCG competition page. Search-engine summaries were used only to locate records, not as evidence.
+
+Two papers narrow the earlier novelty statement:
+
+- Patwa, *Self-Play Reinforcement Learning under Imperfect Information in Big 2* ([arXiv:2605.28863](https://arxiv.org/abs/2605.28863), submitted 21 May 2026, revised 28 June 2026), reports a controlled comparison in which current-policy self-play is a stronger finite-budget curriculum than checkpoint self-play or fixed-opponent training.
+- Kelidari, Haghi and Salmani, *A Gold-Standard Study of What Makes a Lightweight Game-Playing Agent Strong* ([arXiv:2607.06854](https://arxiv.org/abs/2607.06854), submitted 7 July 2026, revised 29 August 2026), reports that a curriculum of tougher opponents improves a lightweight Gin Rummy agent evaluated against a fixed expert.
+
+The paper can no longer say that no controlled card-game test exists. The defensible conclusion is narrower: this search found no earlier primary source that holds the learner, decks, budget and evaluation fixed while replacing one fixed opponent with a small varied pool in both imitation and learning from play. This remains a bounded search result, not proof that no such work exists. `main.tex`, `refs.bib` and `related-work.md` now make that distinction.
+
+The live competition check found the active [Pokémon TCG AI Battle Challenge Playground](https://www.kaggle.com/competitions/the-pokemon-company-ptcg-ai-battle-challenge-playground). Its official page lists a 1 January 2027 entry deadline, an 8 January 2027 final submission deadline, and post-deadline evaluation through 22 January. It requires a top-level `main.py` and `deck.csv` in a `.tar.gz`, allows five submissions per day, keeps the latest two active, caps submissions at 197.7 MiB, and runs with two virtual CPUs and 12.2 GiB of memory. The current repository has neither required file and is not ready to submit. Local preparation requirements are recorded in `docs/competition-packaging.md`; no rules were accepted and nothing was uploaded.
+
+Primary records checked in this refresh: [arXiv:2605.28863](https://arxiv.org/abs/2605.28863), [arXiv:2607.06854](https://arxiv.org/abs/2607.06854), and the [Kaggle Playground overview](https://www.kaggle.com/competitions/the-pokemon-company-ptcg-ai-battle-challenge-playground).
+
 ## Sources
 
 arXiv records (abstracts read on 15 November 2026): [1703.09327](https://arxiv.org/abs/1703.09327), [2306.02437](https://arxiv.org/abs/2306.02437), [2410.18647](https://arxiv.org/abs/2410.18647), [2111.04714](https://arxiv.org/abs/2111.04714), [2402.18617](https://arxiv.org/abs/2402.18617), [1910.05789](https://arxiv.org/abs/1910.05789), [2404.16689](https://arxiv.org/abs/2404.16689), [2609.06816](https://arxiv.org/abs/2609.06816), [1808.04794](https://arxiv.org/abs/1808.04794), [2603.12145](https://arxiv.org/abs/2603.12145).

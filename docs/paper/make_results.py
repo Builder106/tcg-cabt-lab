@@ -1,4 +1,4 @@
-"""Write the paper's numbers, tables and figure data from the three study reports.
+"""Write the paper's numbers, tables and figure data from the four study reports.
 
 Run from the repository root: python3 docs/paper/make_results.py
 Uses only the standard library. Every number in the paper's results comes from here.

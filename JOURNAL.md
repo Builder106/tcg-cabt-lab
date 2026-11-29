@@ -1,5 +1,17 @@
 # Journal
 
+## 2026-11-29: Rebuild and verify the complete paper handoff #milestone
+
+The narrowed novelty claim now appears in rebuilt five-page anonymous and named PDFs. Every page was visually inspected, the anonymous copy contains no author identity or open TODO, the faculty copy matches it byte for byte, and all three unsent email drafts were regenerated with the current attachments. The complete Python, package, dependency-audit, showcase-check, and showcase-build gates passed on Linux ARM64. The documented TeX command now points `TEXINPUTS` at the repository's vendored IEEE class.
+
+## 2026-11-28: Narrow the novelty claim and identify a live competition #decision
+
+A live primary-source refresh found two controlled card-game comparisons that the earlier search missed. Patwa compares current-policy self-play with checkpoint self-play and fixed-opponent training in Big 2. Kelidari, Haghi and Salmani report that a tougher-opponent curriculum improves a lightweight Gin Rummy agent. The paper no longer claims that no controlled card-game test exists. Its narrower claim is that the searched primary sources contain no earlier study holding the learner, decks, budget and evaluation fixed while replacing one fixed opponent with a small varied pool in both imitation and learning from play. The Kaggle Pokémon TCG AI Battle Challenge Playground is open through 8 January 2027, but this repository still lacks its required top-level `main.py` and `deck.csv`. Packaging requirements are documented locally; no rules were accepted and nothing was uploaded.
+
+## 2026-11-28: Reconcile the paper handoff state #decision
+
+The paper documentation now treats the four-study draft as the current state instead of leaving readers to infer it from dated updates. The anonymous five-page PDF and faculty copy are byte-for-byte identical. All anonymous pages, the reading guide, and the named preprint's first and fourth pages render cleanly. The anonymous PDF metadata and visible text do not name the author, affiliation, or repository, and the paper has no open `\todo`. The faculty emails remain unsent, the preprint remains unpublished, and the wider novelty search remains a live-research task. Competition packaging is deferred until there is a verified active target. The CI workflow now references setup-uv by its stable major tag while retaining the pinned uv version in the action inputs.
+
 ## 2026-11-21: No hosted link for reviewers #decision
 
 Hosting an anonymous copy of the code failed on two hosts. OSF stopped creating projects on 16 November 2026 and makes existing ones read-only on 19 February 2027. A Zenodo draft with an Anonymous author still embeds the owner's profile (full name, affiliation, username) in its preview page HTML, which an API-only check had missed, so the draft was deleted. The submission now promises a release after the review period instead of a link, which removes its last `\todo`. The anonymized bundle stays on the author's machine for the release. If a host is tried again, scan the full page HTML a stranger gets.
