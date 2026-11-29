@@ -10,15 +10,34 @@
 [![Python](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/downloads/)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](#license)
 
-TCG CABT Lab studies compact agents for the 60-card Pokemon Trading Card Game. Its first study asks whether training against varied opponents improves performance on deck families the agent has never trained on.
+TCG CABT Lab studies compact agents for the 60-card Pokemon Trading Card Game. The main question is whether training against varied opponents helps an agent play against deck families it has never seen during training.
 
-## Project status
+## Results
 
-The project integrates the CABT 1.0.0 simulation engine (`kaggle-environments==1.33.0`) with verified platform binaries on Linux ARM64, Linux x86_64, and macOS. The pinned card catalog contains 1,431 cards and the attack catalog contains 1,755 attacks; both are checksum-verified. The evaluation framework uses 6 canonical elemental deck families, checks that training, tuning, and held-out test splits are disjoint, and includes reference agents (`RandomAgent`, `FirstAgent`, `HeuristicAgent`).
+The project uses the CABT 1.0.0 simulation engine (`kaggle-environments==1.33.0`) with verified binaries on Linux ARM64, Linux x86_64, and macOS. The pinned catalog has 1,431 cards and 1,755 attacks, both checksum-verified. The evaluation code keeps the six canonical elemental deck families separate across training, tuning, and held-out tests, and includes `RandomAgent`, `FirstAgent`, and `HeuristicAgent` as reference agents.
 
-The first controlled ML study (Milestone 3) is complete. It evaluates an 88-dimensional compact option-scoring MLP policy ($88 \to 32 \to 1$, 2,881 parameters) with He-normal initialization and Adam optimization. Resource benchmarks confirm 0.0285 ms inference latency (<50 ms budget) and 1.8 KB footprint (<512 MiB budget). Checkpoints trained under `fixed-opponent-pool` vs. `diverse-opponent-pool` were evaluated across 360 matched-pair games with reversed seating on frozen held-out test families (`psychic-mewtwo`, `colorless-snorlax`). In the run of record (14 November 2026), pooled win rates were 55.83% (95% CI: [48.53%, 62.89%]) for fixed-opponent training and 62.78% (95% CI: [55.52%, 69.50%]) for diverse-opponent training (delta: +6.95 points, 95% CI: [-3.17, +17.07]). The interval includes zero, so diverse opponent training did not measurably improve play on held-out decks under an equal sample budget. Two earlier runs, made before a fix that lets the imitated teacher play all three training decks, also found no significant difference. A preregistered follow-up with 30 training seeds per arm (7,200 games) found a delta of -1.22 points (95% interval [-3.78, +1.33]) and reports the two pools as equivalent within plus or minus 5 points; see [`docs/analysis-plan.md`](docs/analysis-plan.md) and `experiments/scaled/`. That study copied a teacher that ignores the board, so it could not show an effect. A second preregistered study with a board-reading teacher (30 seeds per arm, 7,200 games) found a delta of +1.40 points (95% interval [-0.67, +3.58]) and again reports equivalence within plus or minus 5 points, although the students now agree with the teacher on only about 61% of held-out decisions; see [`docs/analysis-plan-board.md`](docs/analysis-plan-board.md) and `experiments/board/`. A third preregistered study let the policy learn from play against each pool (REINFORCE, 400 games, starting from the imitation checkpoints) and found a delta of -1.60 points (95% interval [-3.69, +0.61]), equivalent within plus or minus 5 points. The policies barely moved from their start, so this shows no effect at that budget, not no effect; see [`docs/analysis-plan-rl.md`](docs/analysis-plan-rl.md) and `experiments/rl/`. A fourth preregistered study gave learning from play 2,000 games from random weights (the policies did learn, with training scores up in 25 of 30 seeds per arm) and found a delta of +0.15 points (95% interval [-5.04, +5.29]), equivalent within plus or minus 5 points, though only just; see [`docs/analysis-plan-rl-long.md`](docs/analysis-plan-rl-long.md) and `experiments/rl-long/`.
+The first controlled study uses an 88-dimensional option-scoring MLP ($88 \to 32 \to 1$, 2,881 parameters), He-normal initialization, and Adam. Inference takes 0.0285 ms in the resource benchmark, below the 50 ms budget, and the model uses 1.8 KB against a 512 MiB budget.
 
-The public showcase (Milestone 4) is live at <https://tcg-cabt-lab.vercel.app>; its source is in [`web/`](web/). It displays the 360 held-out games as cards that readers can sort by training pool, deck, opponent, seat, ending or checkpoint. Each game can be replayed decision by decision, either from the AI's view or as a spectator. The static Astro site is built from `experiments/`:
+The run of record used three training seeds per arm and 360 matched-pair games with reversed seating on two held-out deck families, `psychic-mewtwo` and `colorless-snorlax`:
+
+- `fixed-opponent-pool`: 55.83% (95% CI [48.53%, 62.89%])
+- `diverse-opponent-pool`: 62.78% (95% CI [55.52%, 69.50%])
+- difference: +6.95 points (95% CI [-3.17, +17.07])
+
+The interval includes zero, so this run does not show a measurable advantage for the diverse pool at the same sample budget. Two earlier runs also found no significant difference. The run of record fixed a bug that had made the imitated teacher play only its default training deck.
+
+Four preregistered follow-ups used 30 training seeds per arm and 7,200 games each:
+
+- Study A copied a board-agnostic teacher. The difference was -1.22 points (95% interval [-3.78, +1.33]), equivalent within the preregistered plus or minus 5-point margin. See [`docs/analysis-plan.md`](docs/analysis-plan.md) and `experiments/scaled/`.
+- Study B used a board-reading teacher. The difference was +1.40 points (95% interval [-0.67, +3.58]), again equivalent within plus or minus 5 points. Students agreed with the teacher on about 61% of held-out decisions. See [`docs/analysis-plan-board.md`](docs/analysis-plan-board.md) and `experiments/board/`.
+- Study C used REINFORCE for 400 games from the imitation checkpoints. The difference was -1.60 points (95% interval [-3.69, +0.61]). The policies barely moved, so this is a result at that budget, not evidence that learning from play never changes the outcome. See [`docs/analysis-plan-rl.md`](docs/analysis-plan-rl.md) and `experiments/rl/`.
+- Study D used learning from play for 2,000 games from random weights. Training scores rose in 25 of 30 seeds per arm. The held-out difference was +0.15 points (95% interval [-5.04, +5.29]), just within the plus or minus 5-point margin. See [`docs/analysis-plan-rl-long.md`](docs/analysis-plan-rl-long.md) and `experiments/rl-long/`.
+
+## Public showcase
+
+The public showcase is live at <https://tcg-cabt-lab.vercel.app>. Its source is in [`web/`](web/). The site shows all 360 held-out games as cards that can be sorted by training pool, deck, opponent, seat, ending, or checkpoint. Each game can be replayed decision by decision from the AI's view or as a spectator.
+
+The static Astro site is built from `experiments/`:
 
 ```sh
 cd web
@@ -29,11 +48,11 @@ npm run preview
 
 Vercel deploys the site from GitHub: pushes to `main` go to production and pull requests get a preview. [`web/README.md`](web/README.md) covers the build and deploy settings.
 
-All artwork on the site is original (drawn in Glaxnimate and rendered in Blender); see [`web/design/README.md`](web/design/README.md). Complete metrics and checkpoint weights are recorded in [`experiments/ml-experiment-report.json`](experiments/ml-experiment-report.json).
+All artwork on the site is original, drawn in Glaxnimate and rendered in Blender. See [`web/design/README.md`](web/design/README.md). Complete metrics and checkpoint weights are recorded in [`experiments/ml-experiment-report.json`](experiments/ml-experiment-report.json).
 
 Read the [research plan](RESEARCH.md), [roadmap](ROADMAP.md), and [showcase brief](docs/showcase.md).
 
-## Usage
+## Quick start
 
 Use Python 3.12 and uv 0.12.5:
 
@@ -41,7 +60,7 @@ Use Python 3.12 and uv 0.12.5:
 uv sync --frozen --group dev
 ```
 
-### Run the controlled ML experiment
+### Run the controlled experiment
 
 Execute the full training suite and evaluate checkpoints on held-out deck families:
 
@@ -49,7 +68,7 @@ Execute the full training suite and evaluate checkpoints on held-out deck famili
 uv run tcg-cabt-lab experiment --checkpoints-dir experiments/checkpoints --report-out experiments/ml-experiment-report.json
 ```
 
-### Profile representation and resource budgets
+### Profile the policy
 
 Measure representation extraction latency, dimensionalities, and memory footprints:
 
@@ -57,7 +76,7 @@ Measure representation extraction latency, dimensionalities, and memory footprin
 uv run tcg-cabt-lab profile
 ```
 
-### Train a policy checkpoint
+### Train a checkpoint
 
 Train a compact policy against an opponent pool variant:
 
@@ -73,7 +92,7 @@ Execute a paired tournament across agents and deck families, generating a leader
 uv run tcg-cabt-lab tournament --pilot --out experiments/baseline-pilot-report.json
 ```
 
-### Inspect deck family splits
+### Check deck family splits
 
 Verify disjointness across training, tuning, and held-out test splits:
 
@@ -89,7 +108,7 @@ Simulate a full game between two random agents with reproducible seeds and expor
 uv run tcg-cabt-lab battle --seed-p0 11 --seed-p1 22 --bo 1 --out battle.json
 ```
 
-### Inspect the card catalog
+### Check the card catalog
 
 Verify the 1,431 cards in the pinned CABT catalog:
 
@@ -105,7 +124,7 @@ Validate a 60-card deck and display its composition:
 uv run tcg-cabt-lab deck
 ```
 
-### Smoke test synthetic selection
+### Smoke-test selection
 
 Sample choice indices from a standalone observation JSON without starting the simulator:
 
@@ -124,10 +143,6 @@ action = choose_random_action(observation, Random(11))
 ```
 
 Keep the generator alive across decisions when integrating an agent. The CLI creates a fresh generator for each invocation. Full simulator runs must check that actions are accepted by the pinned engine.
-
-## Current flow
-
-The CLI reads an observation JSON file, validates the requested selection bounds, uses a seeded random selector, and returns a JSON array of choice indices.
 
 ## Repository layout
 
