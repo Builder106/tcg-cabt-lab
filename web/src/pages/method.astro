@@ -15,6 +15,21 @@ const env = r.environment;
       <h1 class="ribbon">How the study was run</h1>
       <div class="panel__body">
       <p class="method__lede">{site.question}</p>
+      <figure class="study-map" aria-labelledby="study-map-title">
+        <div class="study-map__head">
+          <h2 id="study-map-title">What changed, and what stayed the same</h2>
+          <p>One training condition differs. The test is shared.</p>
+        </div>
+        <div class="study-map__arms">
+          <section><h3>One opponent</h3><p>The teacher always faced the first-choice bot.</p></section>
+          <section><h3>Three opponents</h3><p>The teacher faced the rule-based, first-choice, or random bot.</p></section>
+        </div>
+        <div class="study-map__shared">
+          <p>Same teacher, three practice decks, and three training runs in each arm.</p>
+          <p>Six AIs then played Mewtwo and Snorlax against three opponents in seat-swapped pairs.</p>
+        </div>
+        <figcaption>That produces the 360 recorded held-out games shown on this site.</figcaption>
+      </figure>
       <ol class="steps">
         <li><h2>A very small AI</h2><p>At every decision the AI looks at each move it is allowed to make, gives it a score and plays the highest. It is a tiny neural network with {facts.parameters.toLocaleString('en-US')} adjustable numbers: 88 inputs describe the game and one possible move, they pass through 32 hidden units, and one score comes out.</p></li>
         <li><h2>It learned by copying</h2><p>Nobody taught it strategy. Each AI studied 2,000 decisions made by a rule-based bot, its teacher: it trained on 1,600 and was quizzed on the other 400. Five AIs matched the bot on all 400 and one matched 399. Training stopped after {facts.usedSteps} learning steps, far short of the {facts.plannedSteps.toLocaleString('en-US')} planned.</p></li>

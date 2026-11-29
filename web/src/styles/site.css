@@ -553,6 +553,17 @@ body[data-deck='water'] .side--policy { --tint: var(--c-water); }
 .method__figure img { width: 100%; border-radius: var(--r-panel); box-shadow: 0 12px 32px rgb(20 24 40 / 0.25); }
 .method__figure figcaption { font-size: var(--t-xs); color: var(--c-ink-muted); margin-top: 0.6rem; }
 .method__lede { font: italic 800 1.25rem/1.3 var(--f-game); margin-bottom: 1.25rem; }
+.study-map { display: grid; gap: 0.75rem; margin: 0 0 1.5rem; padding: 1rem; border: 1px solid var(--c-rule); background: var(--c-row); }
+.study-map__head { display: grid; gap: 0.2rem; }
+.study-map h2, .study-map h3 { font: italic 800 1rem/1.2 var(--f-game); text-transform: uppercase; }
+.study-map__head p, .study-map section p, .study-map figcaption { color: var(--c-ink-muted); font-size: var(--t-xs); }
+.study-map__arms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.study-map__arms section, .study-map__shared { padding: 0.85rem; background: var(--c-white); border: 1px solid var(--c-rule); }
+.study-map__arms section { position: relative; display: grid; gap: 0.35rem; border-top: 3px solid var(--c-red); }
+.study-map__arms section::after { content: '↓'; position: absolute; bottom: -1.65rem; left: 50%; color: var(--c-red); font: 800 1.2rem/1 var(--f-game); }
+.study-map__shared { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-top: 0.85rem; border-left: 3px solid var(--c-gold); }
+.study-map__shared p { margin: 0; font-size: var(--t-xs); line-height: 1.45; }
+.study-map figcaption { padding-top: 0.1rem; }
 .steps { display: grid; gap: 1.25rem; counter-reset: step; }
 .steps li { counter-increment: step; display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); column-gap: 0.6rem; }
 .steps li::before {
@@ -649,5 +660,6 @@ body[data-screen='board'] .hand ~ .colophon, body[data-screen='board'] .featured
   .controls__keys { display: none; }
   .method, .lost { grid-template-columns: minmax(0, 1fr); }
   .method__figure { position: static; }
+  .study-map__shared { grid-template-columns: minmax(0, 1fr); }
   .prov__wide { grid-column: 1 / -1; }
 }
